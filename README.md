@@ -6,8 +6,6 @@
 
 A lightweight WordPress plugin (and Must-Use plugin) that resolves the `Call to undefined function PHPMailer\PHPMailer\stream_select()` fatal error on shared hosting environments where `stream_select()` is disabled via `disable_functions` in `php.ini`.
 
-*(Türkçe açıklama aşağıdadır)*
-
 ---
 
 ## The Problem
@@ -16,25 +14,39 @@ Many shared hosting providers disable the `stream_select()` PHP function for sec
 
 ```text
 Fatal error: Uncaught Error: Call to undefined function PHPMailer\PHPMailer\stream_select() in .../wp-includes/PHPMailer/SMTP.php
+```
 
 ---
 
 ## How It Works
 
-```text
-Instead of modifying WordPress core files (which get overwritten on updates), this plugin defines a safe stream_select() fallback strictly inside the PHPMailer\PHPMailer namespace, allowing SMTP socket read loops to proceed normally without affecting the global PHP namespace.
+Instead of modifying WordPress core files (which get overwritten on updates), this plugin defines a safe `stream_select()` fallback strictly inside the `PHPMailer\PHPMailer` namespace. This allows SMTP socket read loops to proceed normally without altering the global PHP namespace.
 
 ---
 
 ## Installation
 
-```text
-Option 1: Must-Use Plugin (Recommended)
-  - Download wp-phpmailer-stream-select-fix.php.
-  - Upload it to your /wp-content/mu-plugins/ directory (create the mu-plugins folder if it doesn't exist).
-  - It will be activated automatically. You can verify it under Plugins → Must-Use in your WordPress admin panel.
+### Option 1: Must-Use Plugin (Recommended)
 
-Option 2: Standard WordPress Plugin
-  - Download this repository as a .zip file.
-  - Go to WordPress Admin → Plugins → Add New → Upload Plugin.
-  - Upload the .zip file and click Activate.
+1. Download `wp-phpmailer-stream-select-fix.php`.
+2. Upload it to your `/wp-content/mu-plugins/` directory (create the `mu-plugins` folder if it does not exist).
+3. It will be activated automatically. You can verify it under **Plugins → Must-Use** in your WordPress admin panel.
+
+### Option 2: Standard WordPress Plugin
+
+1. Download this repository as a `.zip` file.
+2. Go to **WordPress Admin → Plugins → Add New → Upload Plugin**.
+3. Upload the `.zip` file and click **Activate**.
+
+---
+
+## Notes & Best Practices
+
+* **SMTP Reachability:** This polyfill bypasses socket stream timeout polling. Make sure your SMTP host and ports (`587` or `465`) are reachable from your server to avoid slow HTTP timeouts on form submissions.
+* **Microsoft 365 / Office 365 (`smtp.office365.com`):** Enable **Force From Email** in your SMTP plugin so the `From` header matches your authenticated SMTP username (`SendAsDenied` prevention).
+
+---
+
+## License
+
+This project is licensed under the [GPL-2.0-or-later](LICENSE) License.
