@@ -49,4 +49,4 @@ Instead of modifying WordPress core files (which get overwritten on updates), th
 
 ## License
 
-This project is licensed under the [GPL-2.0-or-later](LICENSE) License.
+This project is licensed under the [GPL-3.0-or-later](LICENSE) License.
