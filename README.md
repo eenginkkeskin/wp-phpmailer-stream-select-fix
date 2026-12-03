@@ -16,3 +16,25 @@ Many shared hosting providers disable the `stream_select()` PHP function for sec
 
 ```text
 Fatal error: Uncaught Error: Call to undefined function PHPMailer\PHPMailer\stream_select() in .../wp-includes/PHPMailer/SMTP.php
+
+---
+
+## How It Works
+
+```text
+Instead of modifying WordPress core files (which get overwritten on updates), this plugin defines a safe stream_select() fallback strictly inside the PHPMailer\PHPMailer namespace, allowing SMTP socket read loops to proceed normally without affecting the global PHP namespace.
+
+---
+
+## Installation
+
+```text
+Option 1: Must-Use Plugin (Recommended)
+  - Download wp-phpmailer-stream-select-fix.php.
+  - Upload it to your /wp-content/mu-plugins/ directory (create the mu-plugins folder if it doesn't exist).
+  - It will be activated automatically. You can verify it under Plugins → Must-Use in your WordPress admin panel.
+
+Option 2: Standard WordPress Plugin
+  - Download this repository as a .zip file.
+  - Go to WordPress Admin → Plugins → Add New → Upload Plugin.
+  - Upload the .zip file and click Activate.
